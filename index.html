@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Biomass Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        input[type="number"], select { width: 100%; padding: 8px; margin: 8px 0; }
+        button { padding: 10px 15px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Enhanced Biomass Calculator</h1>
+    <form id="biomassForm">
+        <label for="material">Select Material:</label>
+        <select id="material">
+            <option value="wood">Wood</option>
+            <option value="straw">Straw</option>
+            <option value="agri-residue">Agricultural Residue</option>
+        </select>
+        
+        <label for="quantity">Enter Quantity (in kg):</label>
+        <input type="number" id="quantity" required>
+
+        <label for="distance">Enter Distance (in km):</label>
+        <input type="number" id="distance" required>
+
+        <button type="button" onclick="calculate()">Calculate</button>
+    </form>
+    
+    <h2>Results:</h2>
+    <div id="result"></div>
+
+    <script>
+        const materials = {
+            wood: { emissionFactor: 0.2 },
+            straw: { emissionFactor: 0.1 },
+            "agri-residue": { emissionFactor: 0.15 }
+        };
+        
+        function calculate() {
+            const material = document.getElementById("material").value;
+            const quantity = parseFloat(document.getElementById("quantity").value);
+            const distance = parseFloat(document.getElementById("distance").value);
+            const emissionFactor = materials[material].emissionFactor;
+
+            const totalEmission = emissionFactor * quantity * distance;
+            document.getElementById("result").innerText = `Total Emission: ${totalEmission.toFixed(2)} kg CO2`;
+        }
+    </script>
+</body>
+</html>
